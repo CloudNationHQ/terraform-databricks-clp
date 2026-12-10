@@ -10,41 +10,59 @@ This Terraform module allows for the creation and management of a Databricks clu
 - support for custom policy definition
 - support for family policy with overrides
 
+<!-- BEGIN_TF_DOCS -->
 ## Requirements
 
-| Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.0 |
-| <a name="requirement_databricks"></a> [databricks](#requirement\_databricks) | ~> 1.51 |
-| <a name="requirement_databricks_workspace"></a> [databricks workspace](#requirement\_databricks_workspace) | ~> n/a |
+The following requirements are needed by this module:
+
+- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (~> 1.0)
+
+- <a name="requirement_databricks"></a> [databricks](#requirement\_databricks) (~> 1.51)
 
 ## Providers
 
-| Name | Version |
-|------|---------|
-| <a name="provider_databricks"></a> [databricks](#provider\_databricks) | ~> 1.51 |
+The following providers are used by this module:
+
+- <a name="provider_databricks"></a> [databricks](#provider\_databricks) (~> 1.51)
 
 ## Resources
 
-| Name | Type |
-| :-- | :-- |
-| [databricks_cluster_policy](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/cluster_policy) | resource |
-| [databricks_cluster_policy](https://registry.terraform.io/providers/databricks/databricks/latest/docs/data-sources/cluster_policy) | data source |
-| [databricks_permissions](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/permissions) | resource |
+The following resources are used by this module:
 
+- [databricks_cluster_policy.policy](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/cluster_policy) (resource)
+- [databricks_permissions.policy_permissions](https://registry.terraform.io/providers/databricks/databricks/latest/docs/resources/permissions) (resource)
+- [databricks_cluster_policy.policy](https://registry.terraform.io/providers/databricks/databricks/latest/docs/data-sources/cluster_policy) (data source)
 
-## Inputs
+## Required Inputs
 
-| Name | Description | Type | Required |
-| :-- | :-- | :-- | :-- |
-| `policy` | describes databricks cluster related configuration | object | yes |
+The following input variables are required:
+
+### <a name="input_policy"></a> [policy](#input\_policy)
+
+Description: databricks cluster policy configuration
+
+Type: `any`
+
+## Optional Inputs
+
+No optional inputs.
 
 ## Outputs
 
-| Name | Description |
-| :-- | :-- |
-| `policy` | contains the databricks cluster details |
-| `policy_permissions` | contains the databricks cluster permissions details |
+The following outputs are exported:
+
+### <a name="output_policy"></a> [policy](#output\_policy)
+
+Description: n/a
+
+### <a name="output_policy_permissions"></a> [policy\_permissions](#output\_policy\_permissions)
+
+Description: n/a
+<!-- END_TF_DOCS -->
+
+## Goals
+
+For more information, please see our [goals and non-goals](./GOALS.md).
 
 ## Testing
 
@@ -68,7 +86,7 @@ Full examples detailing all usages, along with integrations with dependency modu
 
 This Databricks cluster policy module has only been tested on Azure cloud, other cloud providers (AWS or GCP) have not been tested (yet). Therefore, in the examples a Databricks workspace host url is retrieved from the AzureRM provider and set to the Databricks provider.
 
-## Authors
+## Contributors
 
 Module is maintained by [these awesome contributors](https://github.com/cloudnationhq/terraform-databricks-clp/graphs/contributors).
 
